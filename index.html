@@ -65,7 +65,7 @@ label.chk input{width:22px;height:22px;accent-color:var(--g)}
 .hint{color:var(--m);font-size:13px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px}
 .cal .h{text-align:center;color:var(--m);font-size:13px;padding:4px 0}
-.cal button{height:58px;border-radius:11px;background:var(--soft);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal button{touch-action:manipulation;height:58px;border-radius:11px;background:var(--soft);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cal button small{font-weight:500;font-size:11px}
 .cal button.on{background:var(--g);color:#fff}
 .cal button.sel{outline:3px solid #e0a100;outline-offset:-1px}
@@ -156,7 +156,7 @@ nav.tabs button.on{color:var(--g);font-weight:800}
     <div class="card">
       <div class="cal" id="cal"></div>
       <div class="legend"><span><i style="background:var(--g)"></i>Смена</span><span><i style="background:var(--soft)"></i>Выходной</span><span><i style="border:2px solid #e0a100"></i>Выбранный день</span></div>
-      <div class="hint" style="text-align:center;margin-top:8px">Первое нажатие выбирает день, второе ставит или убирает смену.</div>
+      <div class="hint" style="text-align:center;margin-top:8px">Нажмите на день, чтобы поставить или убрать смену.</div>
     </div>
     <div class="card row"><span>Смен в месяце</span><b id="shCnt"></b></div>
     <button class="btn" id="goDay">Открыть день</button>
@@ -331,7 +331,7 @@ function step(n){
 }
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
 $('cal').onclick=e=>{ const k=e.target.closest('button')?.dataset.k; if(!k) return;
-  if(k===sel) edit(d=>d.shift=!d.shift); else { sel=k; render(); } };
+  sel=k; edit(d=>d.shift=!d.shift); };
 function show(n){
   tab=n;
   for(const t of ['Day','Cal','Sum']) $('v'+t).classList.toggle('hidden',t!==n);

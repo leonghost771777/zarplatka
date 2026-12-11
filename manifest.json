@@ -1,0 +1,9 @@
+{
+  "name": "Зарплата",
+  "short_name": "Зарплата",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#1f7a4d",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}

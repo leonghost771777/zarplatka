@@ -202,7 +202,8 @@ nav.tabs button.on{color:var(--g);font-weight:800}
       <div class="two" style="margin-top:10px"><button class="btn" id="exp">Скачать</button><button class="btn" id="imp">Загрузить</button></div>
       <input type="file" id="file" accept=".json,application/json" class="hidden">
     </div>
-    <div class="hint" style="text-align:center">Разработчик: Дрейк<br>Версия 1.04</div>
+    <button class="btn p" id="upd" style="margin-bottom:10px">Обновить приложение</button>
+    <div class="hint" style="text-align:center">Разработчик: Дрейк<br>Версия <span id="ver"></span></div>
   </div>
 </div>
 
@@ -365,7 +366,36 @@ $('file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new Fi
 
 let theme='green'; try{ theme=localStorage.getItem(THEME_KEY)||'green' }catch(e){}
 setTheme(theme);
+const VERSION='1.05';
+$('ver').textContent=VERSION;
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+
+// Обновление: сравниваем свою версию с той, что на сайте
+async function siteVersion(){
+  const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});
+  if(!r.ok) throw new Error(r.status);
+  return (await r.text()).match(/const VERSION='([\d.]+)'/)?.[1];
+}
+async function applyUpdate(){
+  await Promise.all(['./','index.html','manifest.json','icon.png'].map(f=>fetch(f,{cache:'reload'})));
+  const reg=await navigator.serviceWorker?.getRegistration();
+  await reg?.update().catch(()=>{});
+  location.reload();
+}
+$('upd').onclick=async()=>{
+  $('upd').textContent='Проверяю…';
+  try{
+    const v=await siteVersion();
+    if(v && v!==VERSION){ await applyUpdate(); return; }
+    alert('У вас последняя версия '+VERSION);
+  }catch(e){ alert('Не получилось проверить. Нужен интернет.'); }
+  $('upd').textContent='Обновить приложение';
+};
+// при возвращении в приложение проверяем сами
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState!=='visible' || !location.protocol.startsWith('http')) return;
+  try{ const v=await siteVersion(); if(v && v!==VERSION) await applyUpdate(); }catch(e){}
+});
 </script>
 </body>
 </html>

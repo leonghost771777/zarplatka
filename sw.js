@@ -1,4 +1,4 @@
-const CACHE = 'zarplata-v3';
+const CACHE = 'zarplata-v1.04';
 const FILES = ['./', './index.html', './manifest.json', './icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
